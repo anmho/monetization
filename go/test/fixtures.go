@@ -7,7 +7,7 @@ import (
 )
 
 func MakeTestServer(t *testing.T) *httptest.Server {
-	s := api.MakeServer()
+	s := api.MakeServer("test-secret")
 	srv := httptest.NewServer(s)
 	t.Cleanup(func() {
 		srv.Close()
